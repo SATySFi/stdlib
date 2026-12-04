@@ -347,6 +347,7 @@ module Stdlib :> sig
   module HDecoSet : sig
     val empty : deco-set
     val simple-frame-stroke : length -> color -> deco-set
+    val simple-frame : length -> color -> color -> deco-set
     val rectangle-round-fill : length -> length -> color -> deco-set
   end
   module VDecoSet : sig
