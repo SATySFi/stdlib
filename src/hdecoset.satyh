@@ -4,6 +4,7 @@ use Path
 module HDecoSet :> sig
   val empty : deco-set
   val simple-frame-stroke : length -> color -> deco-set
+  val simple-frame : length -> color -> color -> deco-set
   val rectangle-round-fill : length -> length -> color -> deco-set
 end = struct
 
@@ -27,6 +28,38 @@ end = struct
     in
     let decoT (x, y) w h d =
       strokef (Path.poly-line (x, y -' d) [ (x +' w, y -' d), (x +' w, y +' h), (x, y +' h) ])
+    in
+    (decoS, decoH, decoM, decoT)
+
+  val simple-frame t scolor fcolor =
+    let strokef = stroke t scolor in
+    let gr-back x y w d h =
+      fill fcolor (Path.rectangle (x, y -' d) (x +' w, y +' h))
+    in
+    let decoS (x, y) w h d =
+      Graphics.overlay [
+        gr-back x y w d h,
+        strokef (Path.rectangle (x, y -' d) (x +' w, y +' h)),
+      ]
+    in
+    let decoH (x, y) w h d =
+      Graphics.overlay [
+        gr-back x y w d h,
+        strokef (Path.poly-line (x +' w, y -' d) [ (x, y -' d), (x, y +' h), (x +' w, y +' h) ]),
+      ]
+    in
+    let decoM (x, y) w h d =
+      Graphics.overlay [
+        gr-back x y w d h,
+        strokef (Path.line (x, y -' d) (x +' w, y -' d)),
+        strokef (Path.line (x, y +' h) (x +' w, y +' h)),
+      ]
+    in
+    let decoT (x, y) w h d =
+      Graphics.overlay [
+        gr-back x y w d h,
+        strokef (Path.poly-line (x, y -' d) [ (x +' w, y -' d), (x +' w, y +' h), (x, y +' h) ]),
+      ]
     in
     (decoS, decoH, decoM, decoT)
 
